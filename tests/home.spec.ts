@@ -19,7 +19,8 @@ for (const width of [375, 1280]) {
 }
 
 test('a static 404 page is built and missing paths return 404', async ({ request }) => {
-	const fallback = await readFile('build/404.html', 'utf8');
+	const output = process.env.VERCEL ? '.vercel/output/static' : 'build';
+	const fallback = await readFile(`${output}/404.html`, 'utf8');
 	expect(fallback).toContain('<h1>404</h1>');
 	expect(fallback).toContain('Not Found');
 	expect((await request.get('/not-a-page')).status()).toBe(404);
