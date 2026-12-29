@@ -1,12 +1,12 @@
-import type { PlaywrightTestConfig } from '@playwright/test';
+import { defineConfig } from '@playwright/test';
 
-const config: PlaywrightTestConfig = {
-	webServer: {
-		command: 'npm run build && npm run preview',
-		port: 4173
-	},
+const baseURL = 'http://127.0.0.1:4173';
+
+export default defineConfig({
 	testDir: 'tests',
-	testMatch: /(.+\.)?(test|spec)\.[jt]s/
-};
-
-export default config;
+	use: { baseURL },
+	webServer: {
+		command: 'pnpm build && pnpm preview --host 127.0.0.1 --port 4173 --strictPort',
+		url: baseURL
+	}
+});
